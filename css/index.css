@@ -1,35 +1,186 @@
-/* index.css - Styling for homepage */
 
-body {
+
+/* ================= Reset & Base Styles ================= */
+* {
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
-    background: #f7f7f7;
-    color: #222;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
 }
 
-/* Hero banner under navbar */
+body {
+    background: #f7f7f7;
+    color: #333;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+/* ================= Hero Section ================= */
 .home-hero {
     width: 100%;
-    height: 70vh;
+    height: 400px; /* Proper height for hero */
+    position: relative;
     overflow: hidden;
-    border-bottom-left-radius: 30px;
-    border-bottom-right-radius: 30px;
 }
 
 .hero-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    filter: brightness(0.85);
+    border-bottom: 3px solid #e8e8e8;
 }
 
-/* Optional: fade in effect */
-.home-hero {
-    animation: fadeIn 1.2s ease-in-out;
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    text-align: center;
+    max-width: 800px;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+.hero-text h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* ================= Main Sections ================= */
+.sections {
+    padding: 50px 10%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.section-card {
+    background: #ffffff;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+    border: 1px solid #eaeaea;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.section-card h3 {
+    font-size: 1.5rem;
+    color: #2c4a78;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.section-card p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* ================= Categories Section ================= */
+.categories {
+    padding: 60px 10%;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.categories h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #2c4a78;
+}
+
+.category-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.category-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 30px 20px;
+    width: 320px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;  /* Center content horizontally */
+    text-align: center;   /* Center text inside the card */
+    justify-content: space-between;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.category-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    color: #2c4a78;
+}
+
+.category-card p {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* ================= Learn More Button ================= */
+.category-card a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #d32f2f;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.category-card a:hover {
+    background-color: #a0251d;
+    transform: translateY(-2px);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 992px) {
+    .sections, .categories {
+        padding: 40px 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .home-hero {
+        height: 250px;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    .category-card, .section-card {
+        width: 100%;
+    }
 }

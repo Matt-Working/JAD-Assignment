@@ -1,0 +1,61 @@
+/* Navbar container */
+nav {
+    background: #ffffff;
+    padding: 15px 10%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between; /* left & right alignment */
+    align-items: center;
+}
+
+/* Nav lists */
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Links styling */
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: color 0.25s;
+}
+
+nav ul li a:hover {
+    color: #2c4a78;
+}
+
+/* Right-side user/profile menu */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Profile item with icon */
+.profile-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.profile-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Horizontal line */
+hr {
+    border: none;
+    height: 1px;
+    background: #ccc;
+    margin-top: 5px;
+}
+
