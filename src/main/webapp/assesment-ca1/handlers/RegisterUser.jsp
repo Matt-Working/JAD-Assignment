@@ -15,7 +15,7 @@ if (name == null || email == null || password == null ||
 try {
     Class.forName("org.postgresql.Driver");
 
-    String connURL = "jdbc:postgresql://localhost:5432/jspg?user=postgres&password=152007";
+    String connURL = "jdbc:postgresql://localhost:5432/SilverCare?user=postgres&password=123456";
     Connection conn = DriverManager.getConnection(connURL);
 
     // Check if email exists
