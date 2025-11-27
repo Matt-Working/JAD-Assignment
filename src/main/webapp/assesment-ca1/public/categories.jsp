@@ -23,6 +23,16 @@
             background:#fff; border:1px solid #ddd; padding:20px;
             border-radius:14px; margin-top:18px;
         }
+        .price-tag {
+            background:#4b37b8;
+            color:#fff;
+            padding:5px 12px;
+            border-radius:10px;
+            font-size:0.9rem;
+            font-weight:600;
+            display:inline-block;
+            margin-bottom:8px;
+        }
         .book-btn {
             background:#4b37b8; border:none; padding:8px 20px;
             color:#fff; border-radius:10px; margin-top:10px;
@@ -66,14 +76,20 @@
 
         <%
             try (PreparedStatement pstService = conn.prepareStatement(
-                    "SELECT id, name, description FROM services WHERE category_id=? ORDER BY id")) {
+                    "SELECT id, name, description, price FROM services WHERE category_id=? ORDER BY id")) {
                 pstService.setInt(1, categoryId);
                 try (ResultSet rsService = pstService.executeQuery()) {
+
                     while (rsService.next()) {
                         int svcId = rsService.getInt("id");
+                        double price = rsService.getDouble("price");
         %>
 
         <div class="service-box">
+
+            <!-- Price tag added -->
+            <span class="price-tag">S$ <%= String.format("%.2f", price) %> / session</span>
+
             <h5><%= rsService.getString("name") %></h5>
             <p><%= rsService.getString("description") %></p>
 
@@ -98,21 +114,23 @@
                     <button class="login-btn">Login to Book</button>
                 </a>
             <% } %>
+
         </div>
 
         <%
-                    } // end service loop
+                    } // end service-loop
                 }
             }
         %>
     </div>
 
     <%
-            } // end category loop
+            } // end category-loop
         } catch (Exception e) {
             out.println("<p>Error loading: " + e + "</p>");
         }
     %>
+
 </div>
 
 <jsp:include page="/assesment-ca1/public/footer.jsp" />
@@ -130,11 +148,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         dateInput.addEventListener("focus", () => {
             fetch(ctx + "/GetUnavailableDates?service_id=" + encodeURIComponent(serviceId))
-                .then(r => {
-                    if (!r.ok) throw new Error("Fetch failed: " + r.status);
-                    return r.json();
-                })
-                .then(d => { unavailable = d; })
+                .then(r => r.json())
+                .then(d => unavailable = d)
                 .catch(err => console.error(err));
         });
 

@@ -30,6 +30,16 @@
             box-shadow:0 10px 25px rgba(0,0,0,0.08);
             margin-bottom:20px;
         }
+        .price-tag {
+            background:#4b37b8;
+            color:white;
+            padding:6px 12px;
+            border-radius:10px;
+            font-size:0.9rem;
+            font-weight:600;
+            display:inline-block;
+            margin-bottom:10px;
+        }
     </style>
 </head>
 
@@ -72,8 +82,9 @@
                 }
 
                 if (userId != -1) {
+
                     PreparedStatement pst = conn.prepareStatement(
-                        "SELECT b.id, s.name AS service_name, b.booking_date, b.status " +
+                        "SELECT b.id, s.name AS service_name, s.price, b.booking_date, b.status " +
                         "FROM bookings b JOIN services s ON b.service_id = s.id " +
                         "WHERE b.user_id = ? ORDER BY b.booking_date"
                     );
@@ -83,13 +94,19 @@
 
                     while (rs.next()) {
                         int bookingId = rs.getInt("id");
+                        double price = rs.getDouble("price");
     %>
 
         <div class="booking-card">
+
+            <span class="price-tag">S$ <%= String.format("%.2f", price) %></span>
+
             <h5><%= rs.getString("service_name") %></h5>
+
             <p><strong>Date:</strong> <%= rs.getDate("booking_date") %></p>
             <p><strong>Status:</strong> <%= rs.getString("status") %></p>
 
+            <!-- Edit Form -->
             <form action="<%=request.getContextPath()%>/EditBookingServlet"
                   method="post" class="d-flex gap-2">
 
@@ -99,6 +116,7 @@
                 <button class="btn btn-warning">Edit</button>
             </form>
 
+            <!-- Delete Form -->
             <form action="<%=request.getContextPath()%>/DeleteBookingServlet"
                   method="post" class="mt-2">
 
