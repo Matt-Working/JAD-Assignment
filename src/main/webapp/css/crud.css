@@ -1,0 +1,115 @@
+/* GENERAL PAGE STYLE */
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    margin: 0;
+    padding: 0;
+}
+
+/* BACK BUTTON */
+.btn-back {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 16px;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+}
+
+/* MAIN CONTAINER */
+.crud-container {
+    width: 550px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
+
+/* TOP BANNER */
+.crud-header {
+    background: linear-gradient(135deg, #4A90E2, #357ABD);
+    padding: 25px;
+    text-align: center;
+    color: white;
+}
+
+.crud-header h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* FORM AREA */
+.crud-body {
+    padding: 25px;
+}
+
+.crud-form label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+    color: #2b3e50;
+}
+
+.crud-form input,
+.crud-form textarea,
+.crud-form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #b7c3d0;
+    border-radius: 6px;
+    background: #f8fbff;
+}
+
+.crud-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* FOOTER BUTTONS */
+.crud-footer {
+    display: flex;
+    gap: 2%;
+    padding: 25px;
+}
+
+.btn-save {
+    flex: 1;
+    padding: 12px;
+    background: #357ABD;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-save:hover {
+    background: #2365a3;
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 12px;
+    background: #dc3545;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn-cancel:hover {
+    background: #c82333;
+}

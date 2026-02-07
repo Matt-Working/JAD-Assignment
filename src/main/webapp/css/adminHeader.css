@@ -1,0 +1,56 @@
+/* ADMIN HEADER */
+.admin-header {
+    background: #2c4a78;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header .logo h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* NAV LINKS */
+.admin-nav a {
+    color: #e8e8e8;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.admin-nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* RIGHT SIDE */
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout-btn {
+    background: #d9534f;
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background: #b94744;
+}
+
+/* DIVIDER */
+.admin-divider {
+    border: none;
+    height: 2px;
+    background: #11345e;
+    margin-top: 0;
+}

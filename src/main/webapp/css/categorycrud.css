@@ -1,0 +1,166 @@
+/* categorycrud.css */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Admin Header */
+.admin-header {
+    background: #222;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h2 {
+    font-size: 22px;
+}
+
+.admin-header .btn-back {
+    color: #fff;
+    text-decoration: none;
+    background: #444;
+    padding: 6px 12px;
+    border-radius: 5px;
+    transition: 0.25s;
+}
+
+.admin-header .btn-back:hover {
+    background: #555;
+}
+
+/* Admin Form Container */
+.admin-form {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Form Elements */
+.admin-form .form-group {
+    margin-bottom: 18px;
+}
+
+.admin-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="email"],
+.admin-form textarea,
+.admin-form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.admin-form textarea {
+    resize: vertical;
+}
+
+/* Radio Buttons */
+.admin-form input[type="radio"] {
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.admin-form label[for="active"],
+.admin-form label[for="inactive"] {
+    margin-right: 15px;
+    font-weight: normal;
+}
+
+/* Buttons */
+.admin-form button {
+    width: 100%;
+    padding: 12px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.25s;
+}
+
+.admin-form button:hover {
+    background: #000;
+}
+
+/* Table Styling */
+.category-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.category-table th,
+.category-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.category-table th {
+    background: #f4f4f4;
+}
+
+.category-table tr:hover {
+    background: #f9f9f9;
+}
+
+/* CRUD Buttons in Table */
+.btn-edit, .btn-delete {
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    margin-right: 5px;
+    transition: 0.25s;
+}
+
+.btn-edit {
+    background: #2c7;
+}
+
+.btn-edit:hover {
+    background: #28a745;
+}
+
+.btn-delete {
+    background: #e74c3c;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .admin-form, .category-table table {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-header .btn-back {
+        margin-top: 10px;
+    }
+}

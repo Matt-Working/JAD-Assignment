@@ -1,0 +1,360 @@
+/* GENERAL PAGE STYLE */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    color: #222;
+}
+
+/* HERO SECTION */
+.admin-hero {
+    background: linear-gradient(135deg, #4A90E2, #357ABD);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.admin-hero h1 {
+    font-size: 42px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.admin-hero p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* ADMIN SECTIONS */
+.admin-section {
+    background: #fff;
+    width: 90%;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.admin-section h2 {
+    margin-bottom: 15px;
+    font-size: 28px;
+    color: #2b3e50;
+}
+
+/* ADD BUTTON */
+.btn-add {
+    display: inline-block;
+    background: #28a745;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.btn-add:hover {
+    background: #218838;
+}
+
+/* TABLE STYLING */
+.category-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.category-table th {
+    background: #357ABD;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.category-table td {
+    padding: 12px;
+    background: #fdfdfd;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ROW HOVER */
+.category-table tr:hover td {
+    background: #f1f7ff;
+}
+
+/* ACTION BUTTONS */
+.btn-edit,
+.btn-delete {
+    padding: 8px 14px;
+    text-decoration: none;
+    color: white;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn-edit {
+    background: #007bff;
+}
+
+.btn-edit:hover {
+    background: #0069d9;
+}
+
+.btn-delete {
+    background: #dc3545;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    .admin-section {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .admin-hero {
+        padding: 40px 20px;
+    }
+
+    .admin-hero h1 {
+        font-size: 28px;
+    }
+
+    .category-table th,
+    .category-table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .btn-add {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+}
+/* Month selection row */
+.month-select {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.month-select label {
+    font-weight: bold;
+}
+
+.month-select select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+}
+
+/* Bar graph container */
+.bar-graph {
+    margin-top: 30px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Bars wrapper */
+.bars-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 200px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Each bar */
+.bar {
+    width: 18px;
+    background: #4A90E2;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    transition: height 0.5s ease;
+}
+
+.bar:hover {
+    background: #357ABD;
+}
+
+/* Value label above bar */
+.bar-label {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #333;
+}
+
+/* Day labels under bars */
+.days-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.day-label {
+    width: 18px;
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+}
+
+/* New form/table styles */
+input[type=text],
+input[type=email],
+input[type=password],
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+input[type=text]:focus,
+input[type=email]:focus,
+input[type=password]:focus,
+select:focus {
+    outline: none;
+    border-color: #4A90E2;
+    box-shadow: 0 0 6px rgba(74,144,226,0.3);
+}
+
+.crud-container {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.crud-container h2 {
+    margin-bottom: 20px;
+}
+
+/* ===============================
+   MEMBER MANAGEMENT LAYOUT FIXES
+   =============================== */
+
+/* 2-column layout for table + form */
+.member-layout {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Left side (member table) */
+.member-left {
+    width: 100%;
+}
+
+/* Right side (create/edit form) */
+.member-right {
+    width: 100%;
+}
+
+/* Fix table spacing */
+.member-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.member-table th,
+.member-table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Search bar alignment */
+.search-bar {
+    display: flex;
+    gap: 10px;
+    max-width: 450px;
+}
+
+/* Search input should expand */
+.search-bar input {
+    flex: 1;
+}
+
+/* Fix giant CLEAR button */
+.btn-cancel {
+    padding: 8px 20px !important;
+    width: auto !important;
+    display: inline-block !important;
+}
+
+/* Bar graph styling */
+.month-select {
+    margin-top: 25px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-graph {
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.bars-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 200px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.bar {
+    width: 20px;
+    background: #4A90E2;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+    transition: height 0.4s ease;
+}
+
+.bar:hover {
+    background: #357ABD;
+}
+
+.bar-label {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #444;
+}
+
+.days-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+
+.day-label {
+    width: 20px;
+    font-size: 10px;
+    text-align: center;
+    color: #666;
+}
